@@ -1,0 +1,209 @@
+{
+  "project": {
+    "name": "Gitanjali Trade Financial Portal",
+    "domain": "Enterprise Finance, Accounting, Multi-company Dashboard",
+    "target_audience": "Super Admins, Branch Admins, Editors",
+    "theme": "LIGHT (with robust DARK mode support)",
+    "archetype": "Archetype 4 (Swiss & High-Contrast) adapted for Finance (Stripe/Mercury Bank aesthetics)"
+  },
+  "design_philosophy": {
+    "core_principles": [
+      "Data density without clutter: Grid-aligned layouts that respect whitespace but pack information.",
+      "Financial grade trust: Crisp typography, authoritative blue/green accents, stark surfaces.",
+      "Clear visual hierarchy: The most critical KPI is instantly readable. Tables are readable and easily scannable.",
+      "Role-aware layout: Sidebar + Top Nav, breadcrumbs for navigation context."
+    ],
+    "mood": "Professional, precise, clear, reliable, institutional yet modern.",
+    "anti_patterns": [
+      "No AI-slop purple gradients.",
+      "No muddy gray transparent headers.",
+      "No Inter font for headings.",
+      "No center-aligned dense data."
+    ]
+  },
+  "typography": {
+    "fonts": {
+      "headings": "Cabinet Grotesk or Outfit (Do not use Inter for headings)",
+      "body": "Inter or Geist",
+      "mono": "JetBrains Mono or Roboto Mono (for financial figures)"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl font-semibold tracking-tight",
+      "h2": "text-2xl sm:text-3xl font-semibold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-medium tracking-tight",
+      "h4": "text-lg font-medium",
+      "body": "text-sm md:text-base leading-relaxed",
+      "small": "text-xs font-medium tracking-wide"
+    },
+    "rules": [
+      "Headings must use tracking-tight.",
+      "Financial numbers (KPIs) should use tabular nums (font-variant-numeric: tabular-nums).",
+      "Never center paragraphs or data tables."
+    ]
+  },
+  "colors": {
+    "archetype_rules": "Primary Palette is White, Gray, Blue, Green. No purple or teal. Focus on High Contrast.",
+    "light_mode": {
+      "background": "#F9FAFB",
+      "surface": "#FFFFFF",
+      "border": "#E5E7EB",
+      "text_primary": "#111827",
+      "text_secondary": "#4B5563",
+      "primary": "#0F172A",
+      "accent_blue": "#2563EB",
+      "accent_green": "#059669",
+      "status_positive": "#10B981",
+      "status_negative": "#EF4444",
+      "status_warning": "#F59E0B"
+    },
+    "dark_mode": {
+      "background": "#09090B",
+      "surface": "#18181B",
+      "border": "#27272A",
+      "text_primary": "#F9FAFB",
+      "text_secondary": "#A1A1AA",
+      "primary": "#FAFAFA",
+      "accent_blue": "#3B82F6",
+      "accent_green": "#10B981",
+      "status_positive": "#10B981",
+      "status_negative": "#F87171",
+      "status_warning": "#FBBF24"
+    }
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "p-1, p-2, p-4, p-6, p-8, p-12",
+    "generous_spacing": true,
+    "grid_modes": {
+      "dashboard": {
+        "type": "Control Room Grid",
+        "base_grid": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4",
+        "gap": "gap-4 md:gap-6",
+        "span_logic": {
+          "kpi_cards": "col-span-1",
+          "charts": "col-span-2 row-span-2",
+          "lists": "col-span-1 row-span-2"
+        }
+      }
+    },
+    "general_rules": [
+      "Mobile-First: Always start with grid-cols-1.",
+      "Sidebar + Top navbar + Breadcrumbs.",
+      "Containers with borders must have internal padding (p-4 or p-6)."
+    ]
+  },
+  "components": {
+    "cards": {
+      "style": "Subtle roundness (rounded-lg or rounded-xl), 1px solid border (border-border), flat background. No heavy drop shadows.",
+      "hover": "-translate-y-[2px] shadow-sm transition-all duration-200"
+    },
+    "tables": {
+      "style": "Crisp borders, generous cell padding (p-3 or p-4), clear hover state on rows (hover:bg-muted/50), sticky headers.",
+      "financial_data": "Right-aligned for numbers, tabular-nums."
+    },
+    "forms": {
+      "style": "Shadcn UI inputs. Clear error states. Labels must be bold/medium text-sm."
+    },
+    "badges": {
+      "style": "Soft background with high contrast text. Rounded-full. E.g., Pending (Yellow), Paid (Green), Overdue (Red)."
+    },
+    "navigation": {
+      "sidebar": "Fixed, border-r, subtle active states.",
+      "top_nav": "Sticky or fixed, backdrop-blur if content scrolls under it, border-b."
+    }
+  },
+  "motion_and_interactions": {
+    "hover_states": "All interactive elements MUST explicitly set text color and bg on hover.",
+    "transitions": "Use specific properties like transition-colors duration-200.",
+    "focus": "High contrast ring (focus:ring-2 focus:ring-ring focus:outline-none)."
+  },
+  "accessibility": {
+    "contrast": "Ensure at least 4.5:1 for normal text, 3:1 for large text.",
+    "testing_attributes": "All interactive and key informational elements MUST include `data-testid` attribute (e.g., data-testid='login-submit-button').",
+    "charts": "Ensure chart colors are distinct and accessible."
+  },
+  "media_and_assets": {
+    "icons": "lucide-react (Standard for clean enterprise SaaS)",
+    "image_urls": {
+      "login_background": {
+        "url": "https://images.unsplash.com/photo-1674981208693-de5a9c4c4f44?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBvZmZpY2UlMjBidWlsZGluZyUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3ODE5NTE0MDV8MA&ixlib=rb-4.1.0&q=85",
+        "description": "a very tall building with a sky in the background (modern office building architecture)"
+      },
+      "companies": [
+        {
+          "name": "Fly8",
+          "url": "https://images.unsplash.com/photo-1760037034697-eee0b07ae072?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwdGVjaCUyMGxvZ298ZW58MHx8fHwxNzgxOTUxMzgzfDA&ixlib=rb-4.1.0&q=85",
+          "description": "Minimalist tech logo"
+        },
+        {
+          "name": "BePro IT",
+          "url": "https://images.unsplash.com/photo-1781324121777-4d776675bad8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHw0fHxtaW5pbWFsaXN0JTIwdGVjaCUyMGxvZ298ZW58MHx8fHwxNzgxOTUxMzgzfDA&ixlib=rb-4.1.0&q=85",
+          "description": "Minimalist pink logo on golden background"
+        },
+        {
+          "name": "BePro Training",
+          "url": "https://images.unsplash.com/photo-1760037028517-e5cc6e3ebd3e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwdGVjaCUyMGxvZ298ZW58MHx8fHwxNzgxOTUxMzgzfDA&ixlib=rb-4.1.0&q=85",
+          "description": "Minimalist sports logo on transparent block"
+        },
+        {
+          "name": "BePro Business",
+          "url": "https://images.unsplash.com/photo-1781312814986-1a907b513059?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwdGVjaCUyMGxvZ298ZW58MHx8fHwxNzgxOTUxMzgzfDA&ixlib=rb-4.1.0&q=85",
+          "description": "Frosted glass minimalist logo"
+        },
+        {
+          "name": "BePro Jobs",
+          "url": "https://images.pexels.com/photos/19826624/pexels-photo-19826624.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "description": "Minimalist X logo on wooden surface"
+        },
+        {
+          "name": "BePro Media",
+          "url": "https://images.pexels.com/photos/15863000/pexels-photo-15863000.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "description": "Minimalistic OpenAI logo on monitor"
+        },
+        {
+          "name": "Priyo Pet",
+          "url": "https://images.unsplash.com/photo-1770210217380-d78a69acdc77?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGJ1c2luZXNzJTIwbG9nb3xlbnwwfHx8fDE3ODE5NTEzODN8MA&ixlib=rb-4.1.0&q=85",
+          "description": "Concentric circles logo"
+        },
+        {
+          "name": "Gitanjali Agro",
+          "url": "https://images.unsplash.com/photo-1633796212691-0cfba2ab1dab?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGJ1c2luZXNzJTIwbG9nb3xlbnwwfHx8fDE3ODE5NTEzODN8MA&ixlib=rb-4.1.0&q=85",
+          "description": "Abstract logo on tall tower"
+        },
+        {
+          "name": "Startup Grind",
+          "url": "https://images.unsplash.com/photo-1633269540827-728aabbb7646?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGJ1c2luZXNzJTIwbG9nb3xlbnwwfHx8fDE3ODE5NTEzODN8MA&ixlib=rb-4.1.0&q=85",
+          "description": "Black background with circular design"
+        },
+        {
+          "name": "Gitanjali Real Estate",
+          "url": "https://images.pexels.com/photos/31461307/pexels-photo-31461307.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "description": "CGU logo on skyscraper"
+        },
+        {
+          "name": "MegaPreneurs",
+          "url": "https://images.unsplash.com/photo-1770591134725-02ae54b51756?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMGJ1c2luZXNzJTIwbG9nb3xlbnwwfHx8fDE3ODE5NTEzODN8MA&ixlib=rb-4.1.0&q=85",
+          "description": "Reflection logo on window"
+        }
+      ],
+      "avatars": [
+        {
+          "url": "https://images.pexels.com/photos/33261951/pexels-photo-33261951.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "description": "Confident businessman"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1607746882042-944635dfe10e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMHByb2ZpbGUlMjBwaWN0dXJlfGVufDB8fHx8MTc4MTk1MTM4M3ww&ixlib=rb-4.1.0&q=85",
+          "description": "Professional woman"
+        }
+      ]
+    }
+  },
+  "instructions_to_main_agent": [
+    "Build a robust layout containing a sticky sidebar, top navigation, and main content area.",
+    "Implement TanStack-style tables (can be built using plain React or react-table if added, but Shadcn Table is fine if stylized properly for dense data).",
+    "Use recharts for all 6 charts: Revenue trend, Expense trend, Cash flow, Branch comparison, Company comparison, Monthly P&L.",
+    "Include a 'Dark/Light' mode toggle in the top nav using next-themes.",
+    "Ensure all major interactive elements have `data-testid` tags. Example: data-testid='sidebar-nav-dashboard', data-testid='kpi-total-earnings', data-testid='company-card-fly8'.",
+    "Implement the 11 sub-companies as a dense, informative grid/cards view with mini financial stats.",
+    "Use the specific color variables defined in the guideline to ensure the 'White, Gray, Blue, Green' palette is strictly followed without purple/teal leaks."
+  ]
+}
